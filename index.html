@@ -184,6 +184,13 @@ const S=[
  ind:['Cost per hour','Internal/external mix','AI-assisted task share','Skills coverage vs framework'],
  risk:'The open design question: split this station into a digital workstream and a people workstream, or keep one owner for the pair. To decide at restructure.'}];
 
+const RC={
+ 1:{a:'S. Lorange',r:'Platform owners, discipline leads',c:'M. Porcari (PLM), G. Gatti (A4.0)',i:'Sites, PMO'},
+ 2:{a:'J. Priante (PM)',r:'Engineering teams (Lorange)',c:'Sales regions, Sourcing (P. Picca)',i:'Finance, SteerCo'},
+ 3:{a:'S. Lorange',r:'One Config project team, M. Porcari (data)',c:'IT (M. Nistor), G. Gatti (HMI/PLC)',i:'Sales, PM'},
+ 4:{a:'J. Priante (PM)',r:'Sales regions (Mondini, Smith, de Barros)',c:'S. Lorange (feasibility), A. Mazzoni (pricing)',i:'SteerCo'},
+ 5:{a:'G. Gatti',r:'Site engineering managers, automation team',c:'Discipline leads, platform owners',i:'Finance, PMO'},
+ 6:{a:'I. Chaume',r:'M. Ollari (digital), HR and training',c:'M. Nistor (IT), D. Kumar (HR group)',i:'Sites'}};
 const HUB={own:'G. Pradel + A. Mazzoni + J.E. Vasquez',
  blocks:[
   {t:'The three lagging KPIs',pts:['<b>Engineering cost share</b>: steer on equipment COGS, report on sales. Aligned with Finance, closed.','<b>Adoption of the standard</b>: ambition 100% of orders configured from the catalog (17 Dec SteerCo).','<b>ETO share</b>: decks state 71/29 to 50/50; the 17 Dec session stated 60% to 40% by 2028. One official glidepath to reconcile before February reporting.']},
@@ -237,7 +244,7 @@ function home(){
  ${S.map(s=>`<a class="card stcard" style="border-top-color:${C[s.col].c}" href="#/station/${s.slug}">
    <div class="num">STATION ${s.id} · ${C[s.col].name.toUpperCase()}</div>
    <h3>${s.t}</h3><p>${s.tag}</p>
-   <span class="pill" style="background:${C[s.col].bg};color:${C[s.col].dk}">${s.own}</span></a>`).join('')}
+   <span class="pill" style="background:${C[s.col].bg};color:${C[s.col].dk}">A: ${RC[s.id].a}</span></a>`).join('')}
  </div>
  <h2>The hub: proof and governance</h2>
  <div class="grid g2">
@@ -253,7 +260,7 @@ function station(slug){
  <div class="hero" style="background:${col.bg}">
   <div class="kick" style="color:${col.dk}">Sustainable Excellence Program #3 · Station ${s.id} · ${col.name}</div>
   <h1 style="color:${col.dk}">${s.t}</h1>
-  <span class="pill" style="background:var(--panel);color:${col.dk}">Proposed owner: ${s.own}</span>
+  <span class="pill" style="background:var(--panel);color:${col.dk}">Single owner, accountable (A): ${RC[s.id].a}</span>
   <p style="color:${col.dk}">${s.intro}</p>
  </div>
  <h2>The levers</h2>
@@ -262,7 +269,7 @@ function station(slug){
  </div>
  <h2>Leading indicators</h2>
  <div class="chips">${s.ind.map(x=>`<span class="chip kpi">${x}</span>`).join('')}</div>
- <div class="risk"><b>Risk to watch</b>${s.risk}</div>
+ <h2>RACI</h2>\n <div class="grid g3"><div class="card"><h3>A \u00b7 Accountable</h3><ul><li>${RC[s.id].a}</li></ul></div><div class="card"><h3>R \u00b7 Responsible</h3><ul><li>${RC[s.id].r}</li></ul></div><div class="card"><h3>C \u00b7 Consulted</h3><ul><li>${RC[s.id].c}</li></ul></div><div class="card"><h3>I \u00b7 Informed</h3><ul><li>${RC[s.id].i}</li></ul></div></div>\n <div class="risk"><b>Risk to watch</b>${s.risk}</div>
  <div class="pn">
   <a href="#/station/${prev.slug}"><div class="lab">\u2190 Previous in the loop</div><div class="t">${prev.id}. ${prev.t}</div></a>
   <a class="next" href="#/station/${next.slug}"><div class="lab">Feeds into \u2192</div><div class="t">${next.id}. ${next.t}</div></a>
@@ -289,19 +296,19 @@ function score(){
 
 function owners(){
  const rows=[
-  ['Hub, proof and governance','G. Pradel, A. Mazzoni, J.E. Vasquez','Running'],
-  ['Platform owners (one per machine family)','To appoint at restructure; senior architects, cross-site mandate','Keystone role, not yet staffed'],
-  ['1. Define once','S. Lorange + discipline leads (Gu Zhimin, Germinasi, Gatti, Lorange, Porcari)','Pilots in 2027 scope'],
-  ['2. Clean the portfolio','S. Lorange + Product Management','FIFO rule called for 4 Nov'],
-  ['3. Configure the offer','S. Lorange + M. Porcari (data)','To set up as a real project (17 Dec)'],
-  ['4. Sell what we have','Product Management (Priante or Durand) + Sales','Owner to be agreed, SteerCo seat question open'],
-  ['5. Engineer less','G. Gatti (software) + sites (hardware)','A4.0 case approved direction'],
-  ['6. Equip and staff','I. Chaume (people) + M. Ollari / M. Nistor (digital)','CE ready to launch; split question open']];
+  ['Hub, proof and governance','G. Pradel','J.E. Vasquez (PMO)','A. Mazzoni (Finance)','K. Hoepman, GLT'],
+  ['Platform owners (appointment)','G. Pradel','Platform owners once named','I. Chaume (skills), sites (capacity)','SteerCo'],
+  ['1. Define once','S. Lorange','Platform owners, discipline leads','M. Porcari (PLM), G. Gatti (A4.0)','Sites, PMO'],
+  ['2. Clean the portfolio','J. Priante (PM)','Engineering teams (Lorange)','Sales regions, Sourcing (P. Picca)','Finance, SteerCo'],
+  ['3. Configure the offer','S. Lorange','One Config project team, M. Porcari (data)','IT (M. Nistor), G. Gatti (HMI/PLC)','Sales, PM'],
+  ['4. Sell what we have','J. Priante (PM)','Sales regions (Mondini, Smith, de Barros)','S. Lorange (feasibility), A. Mazzoni (pricing)','SteerCo'],
+  ['5. Engineer less','G. Gatti','Site engineering managers, automation team','Discipline leads, platform owners','Finance, PMO'],
+  ['6. Equip and staff','I. Chaume','M. Ollari (digital), HR and training','M. Nistor (IT), D. Kumar (HR group)','Sites']];
  return `<p class="crumb"><a href="#/">Overview</a> / Owners and structure</p>
  <h1>Owners and structure</h1>
- <p class="lead">Owners marked are proposals for the restructure discussion unless already agreed. The mapping from today\u2019s 3.x workstreams to the loop is deliberate: nothing is dropped, everything is re-pointed at an outcome.</p>
- <table><tr><th>Station</th><th>Proposed owner</th><th>Status</th></tr>
- ${rows.map(r=>`<tr><td style="font-weight:600">${r[0]}</td><td>${r[1]}</td><td style="color:var(--mut)">${r[2]}</td></tr>`).join('')}
+ <p class="lead">One single accountable owner (A) per item, then RACI. All of it a proposal for the restructure discussion unless already agreed. The mapping from today\u2019s 3.x workstreams to the loop is deliberate: nothing is dropped, everything is re-pointed at an outcome.</p>
+ <table><tr><th>Item</th><th>A \u00b7 single owner</th><th>R \u00b7 does the work</th><th>C \u00b7 consulted</th><th>I \u00b7 informed</th></tr>
+ ${rows.map(r=>`<tr><td style="font-weight:600">${r[0]}</td><td style="font-weight:600;color:var(--purple)">${r[1]}</td><td>${r[2]}</td><td style="color:var(--mut)">${r[3]}</td><td style="color:var(--mut)">${r[4]}</td></tr>`).join('')}
  </table>
  <h2>The platform owner, the keystone role</h2>
  <div class="card"><ul>
