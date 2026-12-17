@@ -118,6 +118,7 @@ mark{background:var(--amber-bg);color:inherit;border-radius:3px;padding:0 2px}
   <a class="nl" data-r="home" href="#/"><span class="d" style="background:var(--gray)"></span>Overview</a>
   <a class="nl" data-r="score" href="#/scoreboard"><span class="d" style="background:var(--amber)"></span>Scoreboard</a>
   <a class="nl" data-r="owners" href="#/owners"><span class="d" style="background:var(--gray)"></span>Owners and structure</a>
+  <a class="nl" data-r="plan" href="#/restructure"><span class="d" style="background:var(--purple)"></span>February restructure</a>
   <div class="navh">The six stations</div>
   <div id="stnav"></div>
 </aside>
@@ -346,6 +347,55 @@ function owners(){
  <li>One official ETO glidepath before February reporting.</li></ul></div>`;
 }
 
+
+function plan(){
+ return `<p class="crumb"><a href="#/">Overview</a> / February restructure</p>
+ <h1>From 3.x workstreams to the loop: the transition plan</h1>
+ <p class="lead">SE3 was conceived in April 2026 as an engineering and product-platform transformation, not a cost program. Twelve months of execution pulled it toward operational reporting, left One Config and AI without a home, and kept Product Management outside the room. The loop fixes the structure; this page is the sequence that lands it without breaking what runs.</p>
+ <h2>Why now</h2>
+ <div class="grid g2">
+ <div class="card"><h3>What drifted</h3><ul>
+ <li>Reporting became activity status instead of moved outcomes; the blockers slide became a ritual.</li>
+ <li>One Config and KM/AI grew beyond their 3.4 box; both were directed on 17 Dec to become real projects.</li>
+ <li>Commercial pull (adoption, ETO) had no owner inside the program.</li></ul></div>
+ <div class="card"><h3>What the loop fixes</h3><ul>
+ <li>Every workstream re-pointed at an outcome station; nothing is dropped.</li>
+ <li>One single accountable owner per station, RACI underneath.</li>
+ <li>Product Management inside the structure, platform owners as the keystone role.</li></ul></div>
+ </div>
+ <h2>The sequence</h2>
+ <div class="grid g3">
+ <div class="card"><h3>January, prepare</h3><ul>
+ <li>Pre-brief the proposed A owners one to one: Lorange, Priante, Chaume, Gatti, Porcari, Ollari.</li>
+ <li>Align Ko Hoepman on the loop and the PM SteerCo seat before any group discussion.</li>
+ <li>Shortlist platform owners for the two pilot families (EvoBlow Next, Evofill PET Next) with Chaume and the sites.</li>
+ <li>Reconcile the ETO glidepath with Finance into one official curve.</li></ul></div>
+ <div class="card"><h3>February, switch the reporting</h3><ul>
+ <li>February SteerCo runs on the loop format: six stations, leading indicators, exceptions only.</li>
+ <li>Adopt the RACI; confirm or amend the single owners in session.</li>
+ <li>Appoint the first two platform owners; station 5 accountability starts transferring.</li>
+ <li>Keep the 3.x codes as PMO administrative references mapped to stations; no renumbering fight.</li></ul></div>
+ <div class="card"><h3>March, land the structure</h3><ul>
+ <li>Transformation Committee endorses the loop as the program structure.</li>
+ <li>PM seat at the SteerCo confirmed (Priante or Durand).</li>
+ <li>Decide the station 6 split: digital versus people, or one owner.</li>
+ <li>Q2: station-based scorecard live, savings tracking unchanged with Finance.</li></ul></div>
+ </div>
+ <h2>Decisions the February SteerCo must take</h2>
+ <div class="card"><ul>
+ <li>Confirm the six single owners (A) as proposed, or name alternates in session.</li>
+ <li>Appoint platform owners for EvoBlow Next and Evofill PET Next, with dedicated time agreed.</li>
+ <li>Give Product Management the SteerCo seat and the two A's that come with it (stations 2 and 4).</li>
+ <li>Approve the reporting reformat: outcome stations and indicators replace activity status and the blockers slide.</li>
+ <li>Endorse the one official ETO glidepath prepared with Finance.</li></ul></div>
+ <h2>What explicitly does not change</h2>
+ <div class="card"><ul>
+ <li>Savings governance with Finance (0.93M secured, 2.9M identified, 4.4M potential) continues unchanged.</li>
+ <li>Running commitments keep their dates: SLS migration and go-live, Zenon qualification Mar-Apr, CE launch, standard components delivery.</li>
+ <li>Monthly SteerCo cadence and Hoepman chairmanship.</li></ul></div>
+ <div class="risk"><b>Risk to watch</b>Relabeling without rewiring: if February changes the slide titles but the same activity status flows underneath, the restructure has failed in the first month. The test is simple: can every station answer "which indicator moved" in one line.</div>`;
+}
+
 function search(q){
  q=q.toLowerCase();
  const hits=[];
@@ -369,6 +419,7 @@ function render(){
  if(h.startsWith('#/station/')){const slug=h.split('/')[2];const s=S.find(x=>x.slug===slug);html=station(slug);r=s?'s'+s.id:'home';}
  else if(h==='#/scoreboard'){html=score();r='score';}
  else if(h==='#/owners'){html=owners();r='owners';}
+ else if(h==='#/restructure'){html=plan();r='plan';}
  else if(h.startsWith('#/search/')){html=search(decodeURIComponent(h.split('/')[2]||''));r='';}
  else html=home();
  p.innerHTML=`<div class="fade"><div class="progbig">Sustainable Excellence <span>Program #3</span></div>${html}</div>`; setActive(r); window.scrollTo(0,0);
