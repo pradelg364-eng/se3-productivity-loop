@@ -117,6 +117,7 @@ mark{background:var(--amber-bg);color:inherit;border-radius:3px;padding:0 2px}
   <div class="navh">Program</div>
   <a class="nl" data-r="home" href="#/"><span class="d" style="background:var(--gray)"></span>Overview</a>
   <a class="nl" data-r="score" href="#/scoreboard"><span class="d" style="background:var(--amber)"></span>Scoreboard</a>
+  <a class="nl" data-r="tl" href="#/timeline"><span class="d" style="background:var(--teal)"></span>18-month timeline</a>
   <a class="nl" data-r="owners" href="#/owners"><span class="d" style="background:var(--gray)"></span>Owners and structure</a>
   <div class="navh">The six stations</div>
   <div id="stnav"></div>
@@ -192,6 +193,13 @@ const RC={
  4:{a:'J. Priante (PM)',r:'Sales regions (Mondini, Smith, de Barros)',c:'S. Lorange (feasibility), A. Mazzoni (pricing)',i:'SteerCo'},
  5:{a:'G. Pradel (interim, to platform owners)',r:'Site eng. managers (mech/elec reuse), G. Gatti (PLC/HMI code gen only)',c:'Discipline leads, P. Picca (module supply), IE leads',i:'Finance, PMO'},
  6:{a:'I. Chaume',r:'M. Ollari (digital), HR and training',c:'M. Nistor (IT), D. Kumar (HR group)',i:'Sites'}};
+const ADK={
+ 1:{who:'Design engineers and architects',crit:'Knowledge and Ability',note:'MBSE and interface thinking are new skills, not new slides. Train the two pilot teams by doing; the pilots are the classroom. Reinforcement: the freeze governance itself, an interface change needs a judge, so the method cannot quietly lapse.'},
+ 2:{who:'Product Management and the sites defending their variants',crit:'Desire',note:'Retirement feels like loss; every site has a variant it loves. Build desire by making wins visible: each killed variant becomes supplier volume and a frame-agreement price. Reinforcement: FIFO applied every quarter with PM sign-off, no silent exceptions.'},
+ 3:{who:'Configit modelers, engineering, sales ops',crit:'Knowledge',note:'A new toolchain end to end. Family 1 is the teaching project; document as you build. Reinforcement: once a family is live, the legacy quoting path closes for it, no parallel running beyond the validation window.'},
+ 4:{who:'The sales force and regional management',crit:'Desire and Reinforcement',note:'Awareness campaigns do not change quoting behavior; speed does. Desire comes from the standard quote being faster for the seller personally. Reinforcement is the hard part: adoption in sales reviews and incentives, and the PM deviation gate making the special path visibly slower.'},
+ 5:{who:'Engineers whose professional identity is designing new things',crit:'Desire',note:'Reuse can feel like demotion, and the workforce context makes this sensitive. The message must be capacity freed for platform work, delivered carefully with HR. Celebrate reuse wins (the pasteurizer story) as engineering achievements. Reinforcement: reuse rate in the scorecard, hours per configuration trending.'},
+ 6:{who:'Everyone: engineers, IE, factories, key suppliers',crit:'Ability',note:'The CE skills framework is the Knowledge-to-Ability engine; assessments make gaps visible without blame. For suppliers, awareness and ability travel together: qualification per module is also their training. Reinforcement: the 3x3 mix review and the skills coverage KPI.'}};
 const TL={
  1:{p:['Taxonomy signed for pilot families; 2 MBSE pilots running (EvoBlow Next, Evofill PET Next)','Pilot models complete; interfaces frozen on the two families; one method validated','Method rolled out to 2 more families'],k:'4 families under frozen interfaces by Jun 28'},
  2:{p:['FIFO rule live; kill list per family with PM sign-off','First retirement wave executed; range roadmaps agreed with PM','Ranges completed on pilot families'],k:'80% of tender lines answerable from the catalog by Jun 28'},
@@ -360,6 +368,36 @@ function owners(){
 
 
 
+
+function timeline(){
+ return `<p class="crumb"><a href="#/">Overview</a> / 18-month timeline</p>
+ <h1>Complete program view, January 2027 to June 2028</h1>
+ <p class="lead">All six stations on one line of sight: three half-year phases, one key KPI value each, and the change-management note (ADKAR) naming who has to change and which letter is critical. Anchored dates are existing commitments; KPI values are proposals pending SteerCo validation.</p>
+ ${S.map(s=>{const col=C[s.col];return `
+ <div class="hero" style="background:${col.bg};padding:16px 20px;margin:0 0 10px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+   <span style="font-weight:650;font-size:16px;color:${col.dk}"><a href="#/station/${s.slug}" style="color:inherit">${s.id}. ${s.t}</a></span>
+   <span class="pill" style="background:var(--panel);color:${col.dk}">A: ${RC[s.id].a}</span>
+  </div>
+ </div>
+ <div class="grid g3" style="margin:0 0 10px">
+  <div class="card"><h3>H1 2027</h3><ul><li>${TL[s.id].p[0]}</li></ul></div>
+  <div class="card"><h3>H2 2027</h3><ul><li>${TL[s.id].p[1]}</li></ul></div>
+  <div class="card"><h3>H1 2028</h3><ul><li>${TL[s.id].p[2]}</li></ul></div>
+ </div>
+ <div class="chips" style="margin:0 0 10px"><span class="chip kpi">Key KPI value: ${TL[s.id].k}</span></div>
+ <div class="card" style="border-left:3px solid var(--purple);border-radius:0 12px 12px 0;margin:0 0 26px">
+  <h3>Change management (ADKAR)</h3>
+  <p style="margin:4px 0 2px;font-size:13px;color:var(--mut)">Who changes: ${ADK[s.id].who} · Critical letter: <b>${ADK[s.id].crit}</b></p>
+  <p style="margin:6px 0 0;font-size:13.5px">${ADK[s.id].note}</p>
+ </div>`;}).join('')}
+ <h2>Hub, running across all 18 months</h2>
+ <div class="card"><ul>
+ <li>Savings: 2.9M euro identified converted to secured during 2027; 4.4M pipeline converting from 2028; tracked with Finance unchanged.</li>
+ <li>ETO glidepath reconciled with Finance before any station 4 target goes on a slide.</li>
+ <li>Change reinforcement at program level: the reporting format itself. Every month each station answers "which indicator moved" in one line; that question, asked consistently, is the ADKAR R for the whole program.</li>
+ </ul></div>`;
+}
 function search(q){
  q=q.toLowerCase();
  const hits=[];
@@ -383,6 +421,7 @@ function render(){
  if(h.startsWith('#/station/')){const slug=h.split('/')[2];const s=S.find(x=>x.slug===slug);html=station(slug);r=s?'s'+s.id:'home';}
  else if(h==='#/scoreboard'){html=score();r='score';}
  else if(h==='#/owners'){html=owners();r='owners';}
+ else if(h==='#/timeline'){html=timeline();r='tl';}
  else if(h.startsWith('#/search/')){html=search(decodeURIComponent(h.split('/')[2]||''));r='';}
  else html=home();
  p.innerHTML=`<div class="fade"><div class="progbig">Sustainable Excellence <span>Program #3</span></div>${html}</div>`; setActive(r); window.scrollTo(0,0);
