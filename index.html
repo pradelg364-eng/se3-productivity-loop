@@ -46,7 +46,9 @@ a{color:inherit;text-decoration:none}
 .main{flex:1;min-width:0;padding:34px clamp(18px,4vw,54px) 90px}
 .crumb{font-size:12.5px;color:var(--mut);margin:0 0 14px}
 .crumb a:hover{color:var(--ink)}
-h1{font-size:clamp(24px,3.4vw,34px);font-weight:700;line-height:1.15;margin:0 0 10px;letter-spacing:-.4px}
+h1{font-size:clamp(18px,2.4vw,23px);font-weight:650;line-height:1.2;margin:0 0 10px;letter-spacing:-.2px}
+.progbig{font-size:clamp(28px,4vw,42px);font-weight:750;letter-spacing:-.8px;line-height:1.08;margin:0 0 18px;color:var(--ink)}
+.progbig span{color:var(--purple)}
 h2{font-size:19px;font-weight:650;margin:34px 0 12px}
 .lead{font-size:16px;color:var(--mut);max-width:760px;margin:0 0 26px}
 .pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px}
@@ -226,7 +228,7 @@ function loopSVG(){
 }
 
 function home(){
- return `<p class="progtag">Sustainable Excellence Program #3</p>
+ return `
  <h1>Modularization and standardization, run as one loop</h1>
  <p class="lead">Define the product once, clean what exists, make it configurable, sell it, engineer less per order, and re-equip the team with what the loop frees up. Each station feeds the next; the hub proves it in three KPIs. Working draft for the February restructure, G. Pradel, December 2026.</p>
  <div class="card" style="padding:26px 22px 16px">${loopSVG()}</div>
@@ -247,7 +249,7 @@ function home(){
 function station(slug){
  const i=S.findIndex(x=>x.slug===slug); if(i<0) return home();
  const s=S[i], prev=S[(i+5)%6], next=S[(i+1)%6], col=C[s.col];
- return `<p class="crumb"><a href="#/">Sustainable Excellence Program #3</a> / Station ${s.id}</p>
+ return `<p class="crumb"><a href="#/">Overview</a> / Station ${s.id}</p>
  <div class="hero" style="background:${col.bg}">
   <div class="kick" style="color:${col.dk}">Sustainable Excellence Program #3 · Station ${s.id} · ${col.name}</div>
   <h1 style="color:${col.dk}">${s.t}</h1>
@@ -268,7 +270,7 @@ function station(slug){
 }
 
 function score(){
- return `<p class="crumb"><a href="#/">Sustainable Excellence Program #3</a> / Scoreboard</p>
+ return `<p class="crumb"><a href="#/">Overview</a> / Scoreboard</p>
  <h1>Scoreboard</h1>
  <p class="lead">The hub owns the lagging proof; each station owns its leading indicators. Figures as stated in SteerCo materials and sessions through 17 Dec 2026.</p>
  <div class="grid g3">
@@ -295,7 +297,7 @@ function owners(){
   ['4. Sell what we have','Product Management (Priante or Durand) + Sales','Owner to be agreed, SteerCo seat question open'],
   ['5. Engineer less','G. Gatti (software) + sites (hardware)','A4.0 case approved direction'],
   ['6. Equip and staff','I. Chaume (people) + M. Ollari / M. Nistor (digital)','CE ready to launch; split question open']];
- return `<p class="crumb"><a href="#/">Sustainable Excellence Program #3</a> / Owners and structure</p>
+ return `<p class="crumb"><a href="#/">Overview</a> / Owners and structure</p>
  <h1>Owners and structure</h1>
  <p class="lead">Owners marked are proposals for the restructure discussion unless already agreed. The mapping from today\u2019s 3.x workstreams to the loop is deliberate: nothing is dropped, everything is re-pointed at an outcome.</p>
  <table><tr><th>Station</th><th>Proposed owner</th><th>Status</th></tr>
@@ -346,7 +348,7 @@ function search(q){
  HUB.blocks.forEach(b=>b.pts.forEach(p=>{const txt=p.replace(/<[^>]+>/g,'');
   if((b.t+' '+txt).toLowerCase().includes(q)) hits.push({s:null,l:b.t,txt});}));
  const hl=t=>t.replace(new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>');
- return `<p class="crumb"><a href="#/">Sustainable Excellence Program #3</a> / Search</p>
+ return `<p class="crumb"><a href="#/">Overview</a> / Search</p>
  <h1>Results for "${q}"</h1>
  <p class="lead">${hits.length} match${hits.length===1?'':'es'} across the map.</p>
  <div class="res">
@@ -362,7 +364,7 @@ function render(){
  else if(h==='#/owners'){html=owners();r='owners';}
  else if(h.startsWith('#/search/')){html=search(decodeURIComponent(h.split('/')[2]||''));r='';}
  else html=home();
- p.innerHTML=`<div class="fade">${html}</div>`; setActive(r); window.scrollTo(0,0);
+ p.innerHTML=`<div class="fade"><div class="progbig">Sustainable Excellence <span>Program #3</span></div>${html}</div>`; setActive(r); window.scrollTo(0,0);
 }
 document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.value.trim())location.hash='#/search/'+encodeURIComponent(e.target.value.trim());});
 window.addEventListener('hashchange',render);
