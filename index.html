@@ -191,6 +191,13 @@ const RC={
  4:{a:'J. Priante (PM)',r:'Sales regions (Mondini, Smith, de Barros)',c:'S. Lorange (feasibility), A. Mazzoni (pricing)',i:'SteerCo'},
  5:{a:'G. Pradel (interim, to platform owners)',r:'Site eng. managers (mech/elec reuse), G. Gatti (PLC/HMI code gen only)',c:'Discipline leads',i:'Finance, PMO'},
  6:{a:'I. Chaume',r:'M. Ollari (digital), HR and training',c:'M. Nistor (IT), D. Kumar (HR group)',i:'Sites'}};
+const TL={
+ 1:{p:['Taxonomy signed for pilot families; 2 MBSE pilots running (EvoBlow Next, Evofill PET Next)','Pilot models complete; interfaces frozen on the two families; one method validated','Method rolled out to 2 more families'],k:'4 families under frozen interfaces by Jun 28'},
+ 2:{p:['FIFO rule live; kill list per family with PM sign-off','First retirement wave executed; range roadmaps agreed with PM','Ranges completed on pilot families'],k:'80% of tender lines answerable from the catalog by Jun 28'},
+ 3:{p:['One Config set up as a real project; Zenon qualified (Mar-Apr 27); config-map export test','Family 1 live quote-to-eBOM','Families 2-3 live; PLC/HMI code generated on new orders'],k:'1 family configurable end to end by Dec 27, 3 by Jun 28'},
+ 4:{p:['Adoption definition fixed in writing; baseline measured; SmartQuote guardrails on','PM deviation gate live; specials priced at real engineering cost','Adoption ramp on configured families'],k:'ETO share on the official glidepath toward 40% in 2028 (Finance reconciliation first)'},
+ 5:{p:['Baseline hours per configuration per family; ECO reason mix baseline','First generated PLC/HMI in production; reuse wins replicated beyond the pasteurizer','Capacity release visible per site, converted with Finance'],k:'-30% hours per configuration on pilot families by Jun 28 (pasteurizer proved -46%)'},
+ 6:{p:['SLS live (Feb); CE launched; AI young-talent team staffed','KM backbone v1 on the taxonomy; first agents (SolidWorks MCP, SAP ECC6 test); skills rollout','CAD Go-No-Go executed; hub load shift per 3x3'],k:'100% of engineers assessed vs the skills framework by Dec 27; 3x3 mix on target Jun 28'}};
 const HUB={own:'G. Pradel + A. Mazzoni + J.E. Vasquez',
  blocks:[
   {t:'The three lagging KPIs',pts:['<b>Engineering cost share</b>: steer on equipment COGS, report on sales. Aligned with Finance, closed.','<b>Adoption of the standard</b>: ambition 100% of orders configured from the catalog (17 Dec SteerCo).','<b>ETO share</b>: decks state 71/29 to 50/50; the 17 Dec session stated 60% to 40% by 2028. One official glidepath to reconcile before February reporting.']},
@@ -269,6 +276,9 @@ function station(slug){
  </div>
  <h2>Leading indicators</h2>
  <div class="chips">${s.ind.map(x=>`<span class="chip kpi">${x}</span>`).join('')}</div>
+ <h2>18-month timeline (Jan 27 to Jun 28)</h2>
+ <div class="grid g3"><div class="card"><h3>H1 2027</h3><ul><li>${TL[s.id].p[0]}</li></ul></div><div class="card"><h3>H2 2027</h3><ul><li>${TL[s.id].p[1]}</li></ul></div><div class="card"><h3>H1 2028</h3><ul><li>${TL[s.id].p[2]}</li></ul></div></div>
+ <div class="chips" style="margin-top:10px"><span class="chip kpi">Key KPI value: ${TL[s.id].k}</span></div>
  <h2>RACI</h2>\n <div class="grid g3"><div class="card"><h3>A \u00b7 Accountable</h3><ul><li>${RC[s.id].a}</li></ul></div><div class="card"><h3>R \u00b7 Responsible</h3><ul><li>${RC[s.id].r}</li></ul></div><div class="card"><h3>C \u00b7 Consulted</h3><ul><li>${RC[s.id].c}</li></ul></div><div class="card"><h3>I \u00b7 Informed</h3><ul><li>${RC[s.id].i}</li></ul></div></div>\n <div class="risk"><b>Risk to watch</b>${s.risk}</div>
  <div class="pn">
   <a href="#/station/${prev.slug}"><div class="lab">\u2190 Previous in the loop</div><div class="t">${prev.id}. ${prev.t}</div></a>
