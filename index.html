@@ -165,7 +165,7 @@ const S=[
   {t:'PM owns the catalog',pts:['Commercial authority over what is offered, retired (FIFO) and added.','PM decides earlier what the company sells (direction set 17 Dec).','Strongest argument for PM formally inside program governance with a SteerCo seat.']}],
  ind:['Adoption per order','ETO share','Free-text lines per quote','Deviation requests'],
  risk:'Gamed adoption: orders reclassified standard by widening the definition. Read adoption together with free-text lines, which nobody can redefine. Sales will say customers demand special; do not argue, price it.'},
-{id:5,slug:'engineer-less',t:'Engineer less',tag:'Reuse, generated code, no rework',col:'coral',own:'G. Gatti (software) + sites (hardware)',
+{id:5,slug:'engineer-less',t:'Engineer less',tag:'Reuse, generated code, no rework',col:'coral',own:'G. Pradel (interim), to platform owners',
  intro:'Where the loop pays: fewer hours per deal because the deal starts from modules, not from a blank page.',
  levers:[
   {t:'Reuse by default',pts:['Order execution starts from the configured family model; new design is the exception that needs a reason.','Proof point in hand: Pasteurizer modularization, <b>minus 46% engineering hours</b>.','Reuse rate tracked per site and family through the engineering scorecard.']},
@@ -189,7 +189,7 @@ const RC={
  2:{a:'J. Priante (PM)',r:'Engineering teams (Lorange)',c:'Sales regions, Sourcing (P. Picca)',i:'Finance, SteerCo'},
  3:{a:'S. Lorange',r:'One Config project team, M. Porcari (data)',c:'IT (M. Nistor), G. Gatti (HMI/PLC)',i:'Sales, PM'},
  4:{a:'J. Priante (PM)',r:'Sales regions (Mondini, Smith, de Barros)',c:'S. Lorange (feasibility), A. Mazzoni (pricing)',i:'SteerCo'},
- 5:{a:'G. Gatti',r:'Site engineering managers, automation team',c:'Discipline leads, platform owners',i:'Finance, PMO'},
+ 5:{a:'G. Pradel (interim, to platform owners)',r:'Site eng. managers (mech/elec reuse), G. Gatti (PLC/HMI code gen only)',c:'Discipline leads',i:'Finance, PMO'},
  6:{a:'I. Chaume',r:'M. Ollari (digital), HR and training',c:'M. Nistor (IT), D. Kumar (HR group)',i:'Sites'}};
 const HUB={own:'G. Pradel + A. Mazzoni + J.E. Vasquez',
  blocks:[
@@ -302,7 +302,7 @@ function owners(){
   ['2. Clean the portfolio','J. Priante (PM)','Engineering teams (Lorange)','Sales regions, Sourcing (P. Picca)','Finance, SteerCo'],
   ['3. Configure the offer','S. Lorange','One Config project team, M. Porcari (data)','IT (M. Nistor), G. Gatti (HMI/PLC)','Sales, PM'],
   ['4. Sell what we have','J. Priante (PM)','Sales regions (Mondini, Smith, de Barros)','S. Lorange (feasibility), A. Mazzoni (pricing)','SteerCo'],
-  ['5. Engineer less','G. Gatti','Site engineering managers, automation team','Discipline leads, platform owners','Finance, PMO'],
+  ['5. Engineer less','G. Pradel (interim, to platform owners)','Site eng. managers (mech/elec reuse), G. Gatti (PLC/HMI code gen only)','Discipline leads','Finance, PMO'],
   ['6. Equip and staff','I. Chaume','M. Ollari (digital), HR and training','M. Nistor (IT), D. Kumar (HR group)','Sites']];
  return `<p class="crumb"><a href="#/">Overview</a> / Owners and structure</p>
  <h1>Owners and structure</h1>
@@ -339,7 +339,7 @@ function owners(){
  </div>
  <h2>Open structural decisions</h2>
  <div class="card"><ul>
- <li>Appoint the platform owners: which families first, who, and how much dedicated time.</li>
+ <li>Appoint the platform owners: which families first, who, and how much dedicated time. Station 5 accountability transfers to them family by family; until then it sits interim with the program lead.</li>
  <li>Product Management formally inside the program, with a SteerCo seat (Priante or Durand).</li>
  <li>Split station 6 into digital and people workstreams, or keep one owner for the pair.</li>
  <li>Can the 3.x PMO numbering be re-cut, or must the loop map onto the existing codes.</li>
