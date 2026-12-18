@@ -164,7 +164,7 @@ const S=[
   {t:'Quote the standard',pts:['SmartQuote guardrails: configured options first, free text visibly discouraged.','Make the standard path faster: a standard quote in days versus weeks for a special converts sellers without a memo.','The behavioral part starts before One Config completes; quote discipline alone moves the number.']},
   {t:'Gate the exceptions',pts:['Every deviation needs a named PM approval; engineering saying no to sales never holds.','Every special carries its real engineering cost in the price; the customer funds the ETO.','Recurring deviations feed back as catalog candidates; the standard improves instead of fossilizing.']},
   {t:'PM owns the catalog',pts:['Commercial authority over what is offered, retired (FIFO) and added.','PM decides earlier what the company sells (direction set 17 Dec).','Strongest argument for PM formally inside program governance with a SteerCo seat.']}],
- ind:['Adoption per order','ETO share','Free-text lines per quote','Deviation requests'],
+ ind:['Adoption per order','ETO/CTO mix (60/40 to 40/60)','Free-text lines per quote','Deviation requests'],
  risk:'Gamed adoption: orders reclassified standard by widening the definition. Read adoption together with free-text lines, which nobody can redefine. Sales will say customers demand special; do not argue, price it.'},
 {id:5,slug:'engineer-less',t:'Engineer less',tag:'Reuse, generated code, no rework',col:'coral',own:'G. Pradel (interim), to platform owners',
  intro:'Where the loop pays: fewer hours per deal because the deal starts from modules, not from a blank page.',
@@ -204,12 +204,12 @@ const TL={
  1:{p:['Taxonomy signed for pilot families; 2 MBSE pilots running (EvoBlow Next, Evofill PET Next)','Pilot models complete; interfaces frozen on the two families; one method validated','Method rolled out to 2 more families'],k:'4 families under frozen interfaces by Jun 28'},
  2:{p:['FIFO rule live; kill list per family with PM sign-off','First retirement wave executed; range roadmaps agreed with PM','Ranges completed on pilot families'],k:'80% of tender lines answerable from the catalog by Jun 28'},
  3:{p:['One Config set up as a real project; Zenon qualified (Mar-Apr 27); config-map export test','Family 1 live quote-to-eBOM','Families 2-3 live; PLC/HMI code generated on new orders'],k:'1 family configurable end to end by Dec 27, 3 by Jun 28'},
- 4:{p:['Adoption definition fixed in writing; baseline measured; SmartQuote guardrails on','PM deviation gate live; specials priced at real engineering cost','Adoption ramp on configured families'],k:'ETO share on the official glidepath toward 40% in 2028 (Finance reconciliation first)'},
+ 4:{p:['Adoption definition fixed in writing; baseline measured; SmartQuote guardrails on','PM deviation gate live; specials priced at real engineering cost','Adoption ramp on configured families'],k:'ETO/CTO mix from 60/40 today to 40/60 by 2028 (official)'},
  5:{p:['Baseline hours per configuration per family; ECO reason mix baseline','First generated PLC/HMI in production; reuse wins replicated beyond the pasteurizer','Capacity release visible per site, converted with Finance'],k:'-30% hours per configuration on pilot families by Jun 28 (pasteurizer proved -46%)'},
  6:{p:['SLS live (Feb); CE launched; AI young-talent team staffed','KM backbone v1 on the taxonomy; first agents (SolidWorks MCP, SAP ECC6 test); skills rollout','CAD Go-No-Go executed; hub load shift per 3x3'],k:'100% of engineers assessed vs the skills framework by Dec 27; 3x3 mix on target Jun 28'}};
 const HUB={own:'G. Pradel + A. Mazzoni + J.E. Vasquez',
  blocks:[
-  {t:'The three lagging KPIs',pts:['<b>Engineering cost share</b>: steer on equipment COGS, report on sales. Aligned with Finance, closed.','<b>Adoption of the standard</b>: ambition 100% of orders configured from the catalog (17 Dec SteerCo).','<b>ETO share</b>: decks state 71/29 to 50/50; the 17 Dec session stated 60% to 40% by 2028. One official glidepath to reconcile before February reporting.']},
+  {t:'The three lagging KPIs',pts:['<b>Engineering cost share</b>: steer on equipment COGS, report on sales. Aligned with Finance, closed.','<b>Adoption of the standard</b>: ambition 100% of orders configured from the catalog (17 Dec SteerCo).','<b>ETO/CTO mix</b>: 60/40 today, target 40/60 by 2028 (official). Earlier deck figures (71/29 to 50/50) are superseded and must be corrected where they still appear.']},
   {t:'The four currencies of productivity',pts:['<b>Hours per deal</b>: engineering hours per configuration, by family.','<b>Cost per hour</b>: internal/external mix, EU, India, China footprint.','<b>Errors avoided</b>: design changes, ECO burn-down, COPQ, IE rework rates.','<b>Capacity redeployed</b>: released hours fund platform work or come out as cost.']},
   {t:'Governance and reporting',pts:['Monthly SteerCo (Hoepman chair); reporting reformat agreed for February: outcome stories, not activity lists.','Replace the standing blockers slide with program operating rules; escalate by exception.','Savings tracked with Finance: 0.93M secured 2026, 2.9M identified 2027, 4.4M potential.','<b>Platform owners</b>, one per machine family, are the keystone role holding the loop together: architecture, module plan and reuse promise end to end (see Owners and structure).','Open structural question: Product Management formally inside the program, with a SteerCo seat.']}]};
 
@@ -220,7 +220,7 @@ const KPI=[
  {v:'-46%',l:'Pasteurizer eng. hours',n:'Modularization proof point'},
  {v:'~2.45M\u20AC/yr',l:'A4.0 capacity effect',n:'Gatti case, gross, mature'},
  {v:'100%',l:'Adoption ambition',n:'Stated 17 Dec SteerCo'},
- {v:'71/29 \u2192 50/50',l:'ETO glidepath (decks)',n:'vs 60 \u2192 40 by 2028 stated 17 Dec',flag:'to reconcile'}];
+ {v:'60/40 \u2192 40/60',l:'ETO/CTO mix by 2028',n:'Official target; supersedes 71/29 \u2192 50/50 in earlier decks'}];
 
 function dot(c){return `<span class="d" style="background:${C[c].c}"></span>`}
 function nav(){
@@ -309,7 +309,7 @@ function score(){
  <h2>How to read them together</h2>
  <div class="grid g2">
  <div class="card"><h3>Honest pairs</h3><ul><li>Adoption read with free-text lines per quote, which nobody can redefine.</li><li>Frozen interfaces read with the ECO reason mix: if definitions hold, cross-boundary changes fall through 2027.</li><li>Capacity released read with the workforce plan: released but uncaptured hours are not savings.</li></ul></div>
- <div class="card"><h3>Open reconciliations</h3><ul><li>ETO glidepath: 71/29 to 50/50 in the decks versus 60 to 40 by 2028 stated on 17 Dec. One official curve before February reporting.</li><li>Adoption definition: what counts as "configured from the catalog", fixed in writing before the KPI goes live.</li></ul></div>
+ <div class="card"><h3>Open reconciliations</h3><ul><li>ETO/CTO settled at 60/40 today to 40/60 by 2028; earlier decks still showing 71/29 to 50/50 to be corrected at next touch.</li><li>Adoption definition: what counts as "configured from the catalog", fixed in writing before the KPI goes live.</li></ul></div>
  </div>`;
 }
 
@@ -363,7 +363,7 @@ function owners(){
  <li>Product Management formally inside the program, with a SteerCo seat (Priante or Durand).</li>
  <li>Split station 6 into digital and people workstreams, or keep one owner for the pair.</li>
  <li>Can the 3.x PMO numbering be re-cut, or must the loop map onto the existing codes.</li>
- <li>One official ETO glidepath before February reporting.</li></ul></div>`;
+ <li>Yearly ETO/CTO milestones on the 60/40 to 40/60 path, agreed with Finance.</li></ul></div>`;
 }
 
 
@@ -394,7 +394,7 @@ function timeline(){
  <h2>Hub, running across all 18 months</h2>
  <div class="card"><ul>
  <li>Savings: 2.9M euro identified converted to secured during 2027; 4.4M pipeline converting from 2028; tracked with Finance unchanged.</li>
- <li>ETO glidepath reconciled with Finance before any station 4 target goes on a slide.</li>
+ <li>ETO/CTO mix 60/40 to 40/60 by 2028 (official); yearly milestones to agree with Finance.</li>
  <li>Change reinforcement at program level: the reporting format itself. Every month each station answers "which indicator moved" in one line; that question, asked consistently, is the ADKAR R for the whole program.</li>
  </ul></div>`;
 }
